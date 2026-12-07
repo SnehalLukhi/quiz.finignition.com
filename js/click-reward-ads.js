@@ -132,7 +132,7 @@
 
   function getRewardUnit() {
     if (window.adUnits && window.adUnits.reward) return window.adUnits.reward;
-    return "/23395801516/quizfinignition.com_reward";
+    return "/23395801516/finignition.com_reward";
   }
 
   function isRewardSupported() {

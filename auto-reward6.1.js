@@ -239,7 +239,7 @@
 
       var rewardAdUnit = (window.adUnits && window.adUnits.reward)
         ? window.adUnits.reward
-        : '/23395801516/quizfinignition.com_reward';
+        : '/23395801516/finignition.com_reward';
 
       dbg('Defining rewarded slot', rewardAdUnit, '#88ffff');
 

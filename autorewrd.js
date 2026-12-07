@@ -154,7 +154,7 @@
     googletag.cmd.push(function () {
       var rewardAdUnit = (window.adUnits && window.adUnits.reward)
         ? window.adUnits.reward
-        : '/23395801516/quizfinignition.com_reward'; // fallback
+        : '/23395801516/finignition.com_reward'; // fallback
 
       var rewardedSlot = googletag.defineOutOfPageSlot(
         rewardAdUnit,

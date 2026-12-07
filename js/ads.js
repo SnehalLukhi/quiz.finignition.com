@@ -49,7 +49,7 @@
 
             // Define ad slots with proper sizes
             adSlot1 = googletag.defineSlot(
-              '/23395801516/quizfinignition.com_d1',
+              '/23395801516/finignition.com_d1',
               [[300, 250],[336, 280],[160, 600]],
               'ad-slot-1'
             );
@@ -59,7 +59,7 @@
             }
 
             adSlot2 = googletag.defineSlot(
-              '/23395801516/quizfinignition.com_d2',
+              '/23395801516/finignition.com_d2',
               [[300, 250],[336, 280], [320, 100], [300, 50], , [320, 50]],
               'ad-slot-2'
             );
@@ -72,7 +72,7 @@
             // if (googletag.enums && googletag.enums.OutOfPageFormat && googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR) {
             //   try {
             //     anchorSlot = googletag.defineOutOfPageSlot(
-            //       '/23128577529/quizfinignition.com_natiuve',
+            //       '/23128577529/finignition.com_natiuve',
             //       googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR
             //     );
 
@@ -91,7 +91,7 @@
             // if (googletag.enums && googletag.enums.OutOfPageFormat && googletag.enums.OutOfPageFormat.INTERSTITIAL) {
             //   try {
             //     interstialSlot = googletag.defineOutOfPageSlot(
-            //       '/23270265301/sahajanand_quiz.quizfinignition.com.online_non_codeless_interstitial',
+            //       '/23270265301/sahajanand_quiz.finignition.com.online_non_codeless_interstitial',
             //       googletag.enums.OutOfPageFormat.INTERSTITIAL
             //     );
 
