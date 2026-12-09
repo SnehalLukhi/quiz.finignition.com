@@ -16,7 +16,7 @@
     maxRewardClicks: 4,
     storageKey: "qs_utm_btn_click_count",
     onloadStorageKey: "qs_utm_onload_reward",
-    onloadReward: true,
+    onloadReward: false, // onload par ab auto-reward6.1.js ka Watch Ad popup aave chhe
     onloadDelayMs: 1200,
     utmFlagKey: "qs_utm_session",
     utmKey: "utm_campign",

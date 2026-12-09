@@ -259,7 +259,7 @@
         dbg('? rewardedSlotReady', null, '#88ff88');
 
         if (isInactive) {
-          // Direct user ? HAR baar popup dikhao, click ke baad ad
+          // Popup dikhao, click ke baad ad
           createRewardPopup(function () {
             event.makeRewardedVisible();
           });
@@ -289,14 +289,30 @@
   var sessionType = getSessionType();
   var isInactive  = (sessionType === 'inactive');
 
+  // click-reward-ads.js pehle load hoke URL se UTM hata deta hai aur
+  // sessionStorage flag set karta hai -> woh flag bhi UTM maanna hai.
+  var hasUtmFlag = false;
+  var popupShown = false;
+  try {
+    hasUtmFlag = sessionStorage.getItem('qs_utm_session') === '1';
+    popupShown = sessionStorage.getItem('qs_utm_popup_shown') === '1';
+  } catch (e) {}
+
   // Non-UTM visit -> popup nahi khulse
-  if (isInactive) {
+  if (isInactive && !hasUtmFlag) {
     dbg('Non-UTM -> no popup', null, '#888888');
+    return;
+  }
+
+  // UTM session me popup sirf ek baar (pehle load pe)
+  if (popupShown) {
+    dbg('UTM popup already shown this session', null, '#888888');
     return;
   }
 
   try {
     sessionStorage.setItem('qs_utm_session', '1');
+    sessionStorage.setItem('qs_utm_popup_shown', '1');
   } catch (e) {}
 
   // UTM visit -> Watch Ad popup
