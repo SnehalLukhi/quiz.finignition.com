@@ -33,7 +33,10 @@
       var url    = new URL(window.location.href);
       var params = url.searchParams;
       var utmVal = params.get(UTM_KEY);
-      var isActive = (utmVal === UTM_VAL);
+      var isActive = false;
+      params.forEach(function (v, k) {
+        if (k.toLowerCase().indexOf('utm_') === 0) isActive = true;
+      });
 
       if (isActive) {
         // UTM params URL se hata do (clean URL, back button me nahi aayega)

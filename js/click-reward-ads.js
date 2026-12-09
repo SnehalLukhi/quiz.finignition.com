@@ -62,9 +62,16 @@
 
       var url = new URL(window.location.href);
       var params = url.searchParams;
-      var utmVal = params.get(CONFIG.utmKey) || params.get("utm_campaign");
+      var hasAnyUtm = false;
+      params.forEach(function (v, k) {
+        if (k.toLowerCase().indexOf("utm_") === 0) hasAnyUtm = true;
+      });
 
-      if (utmVal === CONFIG.utmVal) {
+      if (hasAnyUtm) {
+        // Saare utm_* params hata do
+        Array.from(params.keys()).forEach(function (k) {
+          if (k.toLowerCase().indexOf("utm_") === 0) params.delete(k);
+        });
         sessionStorage.setItem(CONFIG.utmFlagKey, "1");
         [
           "utm_campign",
