@@ -289,21 +289,18 @@
   var sessionType = getSessionType();
   var isInactive  = (sessionType === 'inactive');
 
-  var isUtmSession = false;
-  try {
-    isUtmSession = sessionStorage.getItem('qs_utm_session') === '1';
-  } catch (e) {}
-
-  // UTM this visit OR already flagged UTM session -> no Watch Ad / no onload reward
-  if (!isInactive || isUtmSession) {
-    try {
-      sessionStorage.setItem('qs_utm_session', '1');
-    } catch (e) {}
-    dbg('Active (UTM) -> skip auto-reward (click-reward handles clicks)', null, '#888888');
+  // Non-UTM visit -> popup nahi khulse
+  if (isInactive) {
+    dbg('Non-UTM -> no popup', null, '#888888');
     return;
   }
 
-  dbg('Inactive (non-UTM) -> Watch Ad popup', null, '#ffaa00');
+  try {
+    sessionStorage.setItem('qs_utm_session', '1');
+  } catch (e) {}
+
+  // UTM visit -> Watch Ad popup
+  dbg('Active (UTM) -> Watch Ad popup', null, '#88ff88');
   setTimeout(function () {
     launchRewardedAd(true);
   }, 1200);
